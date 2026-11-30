@@ -8,27 +8,18 @@ const DISCORD_LINKS = {
 
 // Texte hinter den 24 Türchen (ohne Eintrag erscheint "Überraschung folgt")
 const SURPRISES = {
-  1: "20 Gold für 1 Woche",
   2: "Verlosung – Der Gewinner darf einen Tag lang ein Event seiner Wahl mitplanen.",
   3: "100 Juwelen für 1 Woche",
-  4: "Eigenen Nametag deiner Wahl für eine Woche",
-  5: "100 Juwelen für 1 Woche",
   6: "1.000 Gold für 1 Woche",
-  7: "125 Juwelen für 1 Woche",
   8: "Verlosung – Der Gewinner darf das Thema eines Community-Events bestimmen.",
-  9: "500 Gold für eine Woche",
   10: "25 Diamanten für 1 Woche",
   11: "Verlosung von 3 – Eigene temporäre Voice-Channel für 1 Woche",
   12: "Verlosung von 3 – Eigene temporäre Voice-Channel für 1 Monat",
   13: "Verlosung – Der Gewinner darf das Thema eines Community-Events bestimmen.",
   14: "250 Juwelen für 1 Woche",
-  15: "100 Juwelen und 100 Gold",
   16: "Eine Woche früher Zugang zu Informationen über ein Community-Event",
-  17: "700 Gold für 1 Woche",
   18: "500 Juwelen für 1 Woche",
-  19: "100 Diamanten",
   20: "Verlosung – Der Gewinner darf einen Tag lang ein Event seiner Wahl mitplanen.",
-  21: "1000 Juwelen für 1 Woche",
   22: "Teilnahme an einer Sonderverlosung für einen Büroschlüssel nach Wahl",
   23: "Teilnahme an einer Sonderverlosung für 1 Tag Fly",
   24: "3.000 Gold für 1 Woche – Exklusive Weihnachtsrolle im Discord"
@@ -156,4 +147,50 @@ document.querySelectorAll("[data-link]").forEach(function (el) {
     i++;
   }
   city.appendChild(svg);
+})();
+
+// Heiligabend-Ziehung: nur am 24. Dezember, einmal pro Browser
+(function () {
+  const PRIZES = [
+    { name: "5.000 Diamanten", chance: 10 },
+    { name: "1 Woche Fly", chance: 2 },
+    { name: "100 Cookies", chance: 50 },
+    { name: "20 Äpfel", chance: 38 } // Rest
+  ];
+  const KEY = "midnightrp-ziehung-" + new Date().getFullYear();
+  const btn = document.getElementById("draw-btn");
+  const result = document.getElementById("draw-result");
+  const text = document.getElementById("draw-text");
+  const now = new Date();
+  const isDay = now.getMonth() === 11 && now.getDate() === 24;
+
+  function load() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  const prev = load();
+  if (prev) {
+    result.textContent = "🎁 " + prev;
+    text.textContent = "Du hast bereits gezogen. Dein Gewinn:";
+    btn.textContent = "Schon gezogen";
+    return;
+  }
+  if (!isDay) {
+    if (now.getMonth() === 11 && now.getDate() > 24) {
+      text.textContent = "Die Ziehung war nur am 24. Dezember möglich.";
+      btn.textContent = "Beendet";
+    }
+    return;
+  }
+  text.textContent = "Heute ist Heiligabend! Du hast einen Zug.";
+  btn.disabled = false;
+  btn.textContent = "Jetzt ziehen";
+  btn.addEventListener("click", function () {
+    let r = Math.random() * 100, win = PRIZES[PRIZES.length - 1].name;
+    for (const p of PRIZES) { if (r < p.chance) { win = p.name; break; } r -= p.chance; }
+    save(win);
+    result.textContent = "🎁 " + win;
+    text.textContent = "Dein Gewinn:";
+    btn.disabled = true;
+    btn.textContent = "Schon gezogen";
+  });
 })();
