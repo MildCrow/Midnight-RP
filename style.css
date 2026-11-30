@@ -355,3 +355,13 @@ h1 {
 
 .door { min-height: 130px; }
 .door-surprise { line-height: 1.35; text-align: center; }
+
+/* Heiligabend-Ziehung */
+.draw { margin-top: 32px; padding: 32px; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.draw:hover { transform: none; }
+.draw h3 { font-family: var(--font-head); font-style: italic; font-size: 28px; color: #fff; }
+.draw p { color: var(--muted); font-size: 17px; }
+.draw .btn { border: 0; cursor: pointer; font-family: var(--font-body); }
+.draw .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; transform: none; }
+.draw-result { font-family: var(--font-head); font-weight: 700; font-size: 32px; color: #fff; min-height: 1.2em; }
+.draw-odds { margin: 0; padding-left: 20px; color: #b9a8d8; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 28px; list-style: none; padding: 0; }
