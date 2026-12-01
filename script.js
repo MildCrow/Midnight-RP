@@ -8,18 +8,27 @@ const DISCORD_LINKS = {
 
 // Texte hinter den 24 Türchen (ohne Eintrag erscheint "Überraschung folgt")
 const SURPRISES = {
+  1: "100 Diamanten",
   2: "Verlosung – Der Gewinner darf einen Tag lang ein Event seiner Wahl mitplanen.",
   3: "100 Juwelen für 1 Woche",
+  4: "100 Cookies",
+  5: "100 Äpfel",
   6: "1.000 Gold für 1 Woche",
+  7: "150 Juwelen",
   8: "Verlosung – Der Gewinner darf das Thema eines Community-Events bestimmen.",
+  9: "200 Diamanten",
   10: "25 Diamanten für 1 Woche",
   11: "Verlosung von 3 – Eigene temporäre Voice-Channel für 1 Woche",
   12: "Verlosung von 3 – Eigene temporäre Voice-Channel für 1 Monat",
   13: "Verlosung – Der Gewinner darf das Thema eines Community-Events bestimmen.",
   14: "250 Juwelen für 1 Woche",
+  15: "150 Cookies",
   16: "Eine Woche früher Zugang zu Informationen über ein Community-Event",
+  17: "250 Diamanten",
   18: "500 Juwelen für 1 Woche",
+  19: "300 Äpfel",
   20: "Verlosung – Der Gewinner darf einen Tag lang ein Event seiner Wahl mitplanen.",
+  21: "300 Diamanten",
   22: "Teilnahme an einer Sonderverlosung für einen Büroschlüssel nach Wahl",
   23: "Teilnahme an einer Sonderverlosung für 1 Tag Fly",
   24: "3.000 Gold für 1 Woche – Exklusive Weihnachtsrolle im Discord"
